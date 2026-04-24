@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تصوير الورق بشكل صحيح</title>
+
+<style>
+body {
+    font-family: Arial;
+    direction: rtl;
+    text-align: center;
+    background: #f5f5f5;
+}
+
+.container {
+    background: white;
+    padding: 15px;
+    margin: 10px auto;
+    width: 95%;
+    max-width: 420px;
+    border-radius: 12px;
+}
+
+img {
+    width: 100%;
+    border-radius: 10px;
+    margin: 8px 0;
+}
+
+.section {
+    margin-top: 20px;
+}
+
+video {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.overlay {
+    position: absolute;
+    border: 3px dashed green;
+    width: 80%;
+    height: 60%;
+    top: 20%;
+    left: 10%;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    font-size: 16px;
+    border: none;
+    background: green;
+    color: white;
+    border-radius: 8px;
+}
+
+.warning {
+    background: #fff3cd;
+    color: #856404;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📸 تصوير الورق بشكل صحيح</h2>
+
+<p>اتبع التعليمات علشان الورق يتقبل بدون رفض 👇</p>
+
+<p>
+✅ الورق يكون كامل داخل الصورة<br>
+✅ الإضاءة تكون واضحة<br>
+❌ ممنوع قص أي جزء<br>
+❌ ممنوع اهتزاز
+</p>
+
+<!-- بطاقة -->
+<div class="section">
+<h3>📌 تصوير البطاقة</h3>
+
+<h4>✅ صورة صحيحة</h4>
+<img src="id-good.jpg">
+
+<h4>❌ صورة خاطئة</h4>
+<img src="id-bad.jpg">
+</div>
+
+<!-- رخصة -->
+<div class="section">
+<h3>📌 تصوير الرخصة</h3>
+
+<h4>✅ صورة صحيحة</h4>
+<img src="license-good.jpg">
+
+<h4>❌ صورة خاطئة</h4>
+<img src="license-bad.jpg">
+</div>
+
+<!-- سيلفي -->
+<div class="section">
+<h3>🤳 تصوير السيلفي</h3>
+
+<h4>✅ سيلفي صحيح</h4>
+<img src="selfie-good.jpg">
+
+<h4>❌ سيلفي خاطئ</h4>
+<img src="selfie-bad.jpg">
+
+<p>
+✅ الوجه واضح بالكامل<br>
+✅ الإضاءة كويسة<br>
+❌ ممنوع نظارة شمس<br>
+❌ ممنوع الصورة تكون بعيدة أو مظلمة
+</p>
+</div>
+
+<hr>
+
+<h3>📷 افتح الكاميرا وصوّر</h3>
+
+<div style="position:relative;">
+    <video id="video" autoplay></video>
+    <div class="overlay"></div>
+</div>
+
+<button onclick="takePhoto()">📸 التقاط الصورة</button>
+
+<canvas id="canvas" style="display:none;"></canvas>
+
+<!-- رسالة قانونية -->
+<div class="warning">
+⚠️ في حالة وجود قضية سابقة، لازم تقديم شهادة من الجدول إلى مدير المنطقة قبل القبول.
+</div>
+
+<label style="display:block; margin-top:15px;">
+<input type="checkbox" id="legalCheck">
+أقر أني قرأت الشروط وموافق عليها
+</label>
+
+<button onclick="sendWhatsApp()">📤 إرسال على واتساب</button>
+
+</div>
+
+<script>
+let video = document.getElementById("video");
+
+// تشغيل الكاميرا
+navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } })
+.then(stream => {
+    video.srcObject = stream;
+})
+.catch(err => {
+    alert("⚠️ الكاميرا مش شغالة، افتح الموقع من لينك (مش من الملف مباشرة)");
+});
+
+// التقاط الصورة
+function takePhoto() {
+    let canvas = document.getElementById("canvas");
+    let ctx = canvas.getContext("2d");
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    ctx.drawImage(video, 0, 0);
+    alert("تم التقاط الصورة ✅ تأكد إنها واضحة قبل الإرسال");
+}
+
+// واتساب
+function sendWhatsApp() {
+    let phone = "201XXXXXXXXX"; // حط رقمك هنا
+    let message = encodeURIComponent("أرسلت صورة الورق للتأكد");
+
+    let legal = document.getElementById("legalCheck").checked;
+
+    if(!legal){
+        alert("❌ لازم توافق على الشروط قبل الإرسال");
+        return;
+    }
+
+    if(confirm("هل الصورة واضحة ومش مقصوصة؟")) {
+        window.open(`https://wa.me/${phone}?text=${message}`);
+    }
+}
+</script>
+
+</body>
+</html>
